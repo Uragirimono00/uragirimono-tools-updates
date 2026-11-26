@@ -1,0 +1,86 @@
+# Posts a "new version" notice to the Discord #アップデート channel
+# whenever a product manifest (*_version.json) gets a new version.
+# Needs the repository secret DISCORD_WEBHOOK_URL (Discord channel webhook URL).
+# Without the secret the job does nothing.
+
+name: Discord update notice
+
+on:
+  push:
+    branches: [main]
+    paths: ['*_version.json']
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: 'Manifest to announce now (e.g. pantypull_version.json)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Post new versions to Discord
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          BEFORE: ${{ github.event.before }}
+          MANUAL: ${{ github.event.inputs.manifest }}
+        run: |
+          set -euo pipefail
+          if [ -z "${WEBHOOK}" ]; then
+            echo "DISCORD_WEBHOOK_URL secret is not set - nothing to do"
+            exit 0
+          fi
+
+          if [ -n "${MANUAL}" ]; then
+            files="${MANUAL}"
+          elif [ -z "${BEFORE}" ] || [ "${BEFORE}" = "0000000000000000000000000000000000000000" ]; then
+            files=$(git ls-files '*_version.json')
+          else
+            files=$(git diff --name-only "${BEFORE}" "${GITHUB_SHA}" -- '*_version.json')
+          fi
+
+          for f in ${files}; do
+            [ -f "${f}" ] || { echo "skip ${f} (not found)"; continue; }
+            case "${f%_version.json}" in
+              pantypull)    name="PantyPull";    booth="https://uragirimono.booth.pm/items/4372018" ;;
+              stockingpull) name="StockingPull"; booth="https://uragirimono.booth.pm/items/8679886" ;;
+              fuwabone)     name="FuwaBone";     booth="https://uragirimono.booth.pm/items/8811786" ;;
+              magicaltops)  name="Magical Tops"; booth="" ;;
+              *) echo "skip ${f} (not announced on Discord)"; continue ;;
+            esac
+
+            new=$(jq -r '.version' "${f}")
+            # Re-publishing the same version (only the package changed) is not announced.
+            if [ -z "${MANUAL}" ] && [ -n "${BEFORE}" ] && git cat-file -e "${BEFORE}:${f}" 2>/dev/null; then
+              old=$(git show "${BEFORE}:${f}" | jq -r '.version')
+              if [ "${old}" = "${new}" ]; then
+                echo "${f}: version unchanged (${new}) - skipping"
+                continue
+              fi
+            fi
+
+            notes=$(jq -r '.notes // ""' "${f}")
+            payload=$(jq -n --arg name "${name}" --arg ver "${new}" --arg notes "${notes}" --arg booth "${booth}" '
+              {
+                username: "Uragirimono工房",
+                embeds: [{
+                  title: ("🆕 " + $name + " v" + $ver),
+                  color: 12853294,
+                  description: (
+                    "**更新内容 / Changes**\n" + $notes
+                    + "\n\n**更新方法**：Unityのアップデート通知から最新版に更新できます。"
+                    + (if $booth == "" then "" else "\n**BOOTH**：" + $booth end)
+                  )
+                }]
+              }
+              | if $booth == "" then . else .embeds[0].url = $booth end')
+            curl -fsS -H "Content-Type: application/json" -d "${payload}" "${WEBHOOK}"
+            echo "announced ${name} v${new}"
+          done
