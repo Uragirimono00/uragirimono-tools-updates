@@ -37,6 +37,15 @@ jobs:
             echo "DISCORD_WEBHOOK_URL secret is not set - nothing to do"
             exit 0
           fi
+          # Tolerate stray spaces / line breaks from copy-paste, then sanity-check the shape
+          # (only the length is printed, never the value).
+          WEBHOOK=$(printf '%s' "${WEBHOOK}" | tr -d '[:space:]')
+          case "${WEBHOOK}" in
+            https://discord.com/api/webhooks/*|https://discordapp.com/api/webhooks/*|https://ptb.discord.com/api/webhooks/*|https://canary.discord.com/api/webhooks/*) ;;
+            *)
+              echo "::error::DISCORD_WEBHOOK_URL is not a Discord webhook URL (length ${#WEBHOOK}, expected to start with https://discord.com/api/webhooks/). Copy it again from the channel settings > Integrations > Webhooks > Copy Webhook URL and update the secret."
+              exit 1 ;;
+          esac
 
           if [ -n "${MANUAL}" ]; then
             files="${MANUAL}"
