@@ -1,5 +1,5 @@
 {
-    "version": "1.1.0",
-    "url": "https://raw.githubusercontent.com/Uragirimono00/uragirimono-tools-updates/main/MagicalTops_v1.1.0.unitypackage.enc",
-    "notes": "- New: Take off - \"Look once off\" option: As worn (default) / Rolled up / Bundle\n- Changed: a taken-off top now keeps its worn shape by default - in the hand, falling and lying on the floor - with its sleeves hanging down\n- Note: garments with Take off on re-bake automatically the next time you press Play"
+    "version": "1.2.0",
+    "url": "https://raw.githubusercontent.com/Uragirimono00/uragirimono-tools-updates/main/MagicalTops_v1.2.0.unitypackage.enc",
+    "notes": "- New: Extras - objects ON / OFF and blendshape values, each \"when lifted\" or \"when taken off\" (blendshapes can also follow the lift gradually)\n- Fixed: \"Grab face\" and \"Object shown when rolled up\" did nothing - they now work (the old object moves into the new list)\n- Note: garments with extras re-bake automatically the next time you press Play"
 }
