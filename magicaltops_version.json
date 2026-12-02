@@ -1,5 +1,5 @@
 {
-    "version": "1.2.0",
-    "url": "https://raw.githubusercontent.com/Uragirimono00/uragirimono-tools-updates/main/MagicalTops_v1.2.0.unitypackage.enc",
-    "notes": "- New: Extras - objects ON / OFF and blendshape values, each \"when lifted\" or \"when taken off\" (blendshapes can also follow the lift gradually)\n- Fixed: \"Grab face\" and \"Object shown when rolled up\" did nothing - they now work (the old object moves into the new list)\n- Note: garments with extras re-bake automatically the next time you press Play"
+    "version": "1.2.1",
+    "url": "https://raw.githubusercontent.com/Uragirimono00/uragirimono-tools-updates/main/MagicalTops_v1.2.1.unitypackage.enc",
+    "notes": "- Fixed: the sleeve roll-up handle now goes straight from the wrist toward the elbow (it went up in a curve)\n- Changed: the sleeve handle's grab area takes the cuff's size, so its Show Grab marker is visible on loose sleeves too\n- Changed: with the hand raised, the sleeve handle moves with the slid-down cuff, and pulling it carries the cuff on from there\n- Fixed: a taken-off garment held in the hand no longer hangs into the arm\n- Note: garments re-bake automatically the next time you press Play"
 }
