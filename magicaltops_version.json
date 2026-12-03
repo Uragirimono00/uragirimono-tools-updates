@@ -1,5 +1,5 @@
 {
-    "version": "1.2.1",
-    "url": "https://raw.githubusercontent.com/Uragirimono00/uragirimono-tools-updates/main/MagicalTops_v1.2.1.unitypackage.enc",
-    "notes": "- Fixed: the sleeve roll-up handle now goes straight from the wrist toward the elbow (it went up in a curve)\n- Changed: the sleeve handle's grab area takes the cuff's size, so its Show Grab marker is visible on loose sleeves too\n- Changed: with the hand raised, the sleeve handle moves with the slid-down cuff, and pulling it carries the cuff on from there\n- Fixed: a taken-off garment held in the hand no longer hangs into the arm\n- Note: garments re-bake automatically the next time you press Play"
+    "version": "1.2.2",
+    "url": "https://raw.githubusercontent.com/Uragirimono00/uragirimono-tools-updates/main/MagicalTops_v1.2.2.unitypackage.enc",
+    "notes": "- New: sleeve roll-up works on short sleeves too (they roll up along the upper arm)\n- Changed: the sleeve roll-up \"Amount\" is now \"Max height\" - how far up the sleeve rolls\n- Fixed: with the sleeve handle and auto roll-up both on (the default), sleeves sat half rolled up at rest and pulling the handle barely changed them (1.2.1)\n- Note: garments re-bake automatically the next time you press Play"
 }
