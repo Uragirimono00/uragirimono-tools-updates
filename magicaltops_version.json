@@ -1,5 +1,5 @@
 {
-    "version": "1.2.2",
-    "url": "https://raw.githubusercontent.com/Uragirimono00/uragirimono-tools-updates/main/MagicalTops_v1.2.2.unitypackage.enc",
-    "notes": "- New: sleeve roll-up works on short sleeves too (they roll up along the upper arm)\n- Changed: the sleeve roll-up \"Amount\" is now \"Max height\" - how far up the sleeve rolls\n- Fixed: with the sleeve handle and auto roll-up both on (the default), sleeves sat half rolled up at rest and pulling the handle barely changed them (1.2.1)\n- Note: garments re-bake automatically the next time you press Play"
+    "version": "1.2.3",
+    "url": "https://raw.githubusercontent.com/Uragirimono00/uragirimono-tools-updates/main/MagicalTops_v1.2.3.unitypackage.enc",
+    "notes": "- Changed: a garment taken off in the \"as it was worn\" look now keeps the standing pose's shape - the sleeves hang beside the body and the shoulders come in as when worn (they no longer stick out to the sides)\n- Changed: the sleeve handle's Show Grab marker is now the same size as the hem handles' and sits on the outside of the cuff (it was a big ball round the wrist)\n- Fixed: (Unity Play mode only) a garment could be treated as put away right after Play started - taking it off put it straight back on, and it could not be taken off or reset again\n- Note: garments re-bake automatically the next time you press Play"
 }
