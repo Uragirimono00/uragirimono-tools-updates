@@ -1,5 +1,5 @@
 {
-    "version": "1.2.3",
-    "url": "https://raw.githubusercontent.com/Uragirimono00/uragirimono-tools-updates/main/MagicalTops_v1.2.3.unitypackage.enc",
-    "notes": "- Changed: a garment taken off in the \"as it was worn\" look now keeps the standing pose's shape - the sleeves hang beside the body and the shoulders come in as when worn (they no longer stick out to the sides)\n- Changed: the sleeve handle's Show Grab marker is now the same size as the hem handles' and sits on the outside of the cuff (it was a big ball round the wrist)\n- Fixed: (Unity Play mode only) a garment could be treated as put away right after Play started - taking it off put it straight back on, and it could not be taken off or reset again\n- Note: garments re-bake automatically the next time you press Play"
+    "version": "1.2.4",
+    "url": "https://raw.githubusercontent.com/Uragirimono00/uragirimono-tools-updates/main/MagicalTops_v1.2.4.unitypackage.enc",
+    "notes": "- Fixed: (Drop) with the garment slid down and the arms swung back, the cloth in front of the armpit could sink into the body or into the outfit worn under it, so the dress showed through - it now stays outside\n- Fixed: an outfit worn under that is double-sided (e.g. a dress's overskirt) could pull the garment into it when the arms move\n- New: (Drop) \"Check if the outfit pokes through\" option, off by default - turn it on only if holes still open in the garment when the arms come a little forward and the dress or skirt worn under it shows through\n- Note: garments re-bake automatically the next time you press Play"
 }
