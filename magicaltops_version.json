@@ -1,5 +1,5 @@
 {
-    "version": "1.2.4",
-    "url": "https://raw.githubusercontent.com/Uragirimono00/uragirimono-tools-updates/main/MagicalTops_v1.2.4.unitypackage.enc",
-    "notes": "- Fixed: (Drop) with the garment slid down and the arms swung back, the cloth in front of the armpit could sink into the body or into the outfit worn under it, so the dress showed through - it now stays outside\n- Fixed: an outfit worn under that is double-sided (e.g. a dress's overskirt) could pull the garment into it when the arms move\n- New: (Drop) \"Check if the outfit pokes through\" option, off by default - turn it on only if holes still open in the garment when the arms come a little forward and the dress or skirt worn under it shows through\n- Note: garments re-bake automatically the next time you press Play"
+    "version": "1.2.5",
+    "url": "https://raw.githubusercontent.com/Uragirimono00/uragirimono-tools-updates/main/MagicalTops_v1.2.5.unitypackage.enc",
+    "notes": "- New: Order lock (Extras) - for layered outfits: a garment's handles stay away until the garment(s) worn over it have been lifted or taken off. Several garments can be listed (all of them have to be undone first), and you can lock lifting and taking off, or taking off only\n- New: (Extras) set Animator parameters and play Animation Clips when the garment is lifted, while its handle is held, or when it is taken off\n- New: State output (Advanced options) - writes UMT_<name>_Lifted so your own Animator layers can react to the garment (taken off is UMT_<name>_Off). Not synced: no parameter memory used\n- Changed: the menu install location moved into Advanced options\n- Note: garments re-bake automatically the next time you press Play"
 }
