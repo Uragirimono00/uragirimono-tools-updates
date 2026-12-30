@@ -1,5 +1,5 @@
 {
-    "version": "1.2.5",
-    "url": "https://raw.githubusercontent.com/Uragirimono00/uragirimono-tools-updates/main/MagicalTops_v1.2.5.unitypackage.enc",
-    "notes": "- New: Order lock (Extras) - for layered outfits: a garment's handles stay away until the garment(s) worn over it have been lifted or taken off. Several garments can be listed (all of them have to be undone first), and you can lock lifting and taking off, or taking off only\n- New: (Extras) set Animator parameters and play Animation Clips when the garment is lifted, while its handle is held, or when it is taken off\n- New: State output (Advanced options) - writes UMT_<name>_Lifted so your own Animator layers can react to the garment (taken off is UMT_<name>_Off). Not synced: no parameter memory used\n- Changed: the menu install location moved into Advanced options\n- Note: garments re-bake automatically the next time you press Play"
+    "version": "1.3.0",
+    "url": "https://raw.githubusercontent.com/Uragirimono00/uragirimono-tools-updates/main/MagicalTops_v1.3.0.unitypackage.enc",
+    "notes": "- Improved: the sleeve roll-up algorithm and performance - sleeves now roll up more naturally"
 }
